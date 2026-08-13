@@ -5,26 +5,22 @@ Angular Material `mat-select` with built-in **search/filter**, **CDK virtual scr
 **License:** MIT  
 **Repo:** https://github.com/prathmesh1080/mat-select-search-virtual
 
-## Compatibility (this line)
+## Compatibility
 
 | Package | Version |
 |---------|---------|
-| Angular / Material / CDK | ^16.0.0 |
-| ngx-mat-select-search | ^7.0.2 (installed automatically) |
-
-Install for Angular 16 (package major matches Angular major):
+| Angular / Material / CDK | ^16 \|\| ^17 \|\| ^18 \|\| ^19 \|\| ^20 \|\| ^21 |
+| ngx-mat-select-search | ^8.0.6 (installed automatically) |
 
 ```bash
-npm i mat-select-search-virtual@16
-# or
-npm i mat-select-search-virtual   # latest
+npm i mat-select-search-virtual
 ```
 
-> Note: npm does not allow a dist-tag named `16` (it looks like a SemVer range). This package uses version **16.x.x** for the Angular 16 line so `@16` works as a normal version range.
+One package line supports Angular **16 through 21**. Match your app's Angular / Material major; no separate install per Angular version.
 
 ## Install
 
-Your app should already have Angular 16 + Angular Material 16. Then:
+Your app should already have Angular 16–21 + matching Angular Material. Then:
 
 ```bash
 npm i mat-select-search-virtual
@@ -34,8 +30,8 @@ No `--force` or `--legacy-peer-deps` required. `ngx-mat-select-search` is pulled
 
 Peer dependencies (provided by your app):
 
-- `@angular/animations`, `@angular/common`, `@angular/core`, `@angular/forms` ^16
-- `@angular/cdk`, `@angular/material` ^16
+- `@angular/animations`, `@angular/common`, `@angular/core`, `@angular/forms` ^16–^21
+- `@angular/cdk`, `@angular/material` ^16–^21
 - `rxjs` ^7
 
 Ensure Angular Material theming is set up in your app (prebuilt theme or custom theme). This library does **not** ship a theme.
@@ -115,8 +111,8 @@ npm run build      # library → dist/mat-select-search-virtual
 2. In the GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**
    - Name: `NPM_TOKEN`
    - Value: the token from step 1  
-3. Bump `version` in `projects/mat-select-search-virtual/package.json` (Angular 16 line uses `16.x.x`)  
-4. Commit & push, then create a **GitHub Release** (e.g. tag `v16.0.0`)  
+3. Bump `version` in `projects/mat-select-search-virtual/package.json`  
+4. Commit & push, then create a **GitHub Release** (e.g. tag `v16.1.0`)  
 5. The [publish workflow](.github/workflows/publish.yml) builds and runs `npm publish` from `dist/`
 
 ### Manual
@@ -127,7 +123,7 @@ cd dist/mat-select-search-virtual
 npm publish --access public
 ```
 
-Angular 17+ lines can publish as `17.0.0`, `18.0.0`, etc. so consumers keep using `@17`, `@18`.
+When a new Angular major is verified, widen the peer ranges and publish a patch/minor (e.g. `16.2.0`).
 
 ## License
 

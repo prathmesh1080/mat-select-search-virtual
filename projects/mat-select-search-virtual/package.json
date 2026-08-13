@@ -1,6 +1,6 @@
 {
   "name": "mat-select-search-virtual",
-  "version": "16.0.0",
+  "version": "16.1.0",
   "description": "Angular Material select with built-in search, virtual scroll, and multi-select. Blends with your app's Material theme.",
   "license": "MIT",
   "author": "prathmesh1080",
@@ -23,16 +23,16 @@
   },
   "homepage": "https://github.com/prathmesh1080/mat-select-search-virtual#readme",
   "peerDependencies": {
-    "@angular/animations": "^16.0.0",
-    "@angular/cdk": "^16.0.0",
-    "@angular/common": "^16.0.0",
-    "@angular/core": "^16.0.0",
-    "@angular/forms": "^16.0.0",
-    "@angular/material": "^16.0.0",
+    "@angular/animations": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/cdk": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/common": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/core": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/forms": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
+    "@angular/material": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0",
     "rxjs": "^7.0.0"
   },
   "dependencies": {
-    "ngx-mat-select-search": "^7.0.2",
+    "ngx-mat-select-search": "^8.0.6",
     "tslib": "^2.3.0"
   },
   "sideEffects": false
