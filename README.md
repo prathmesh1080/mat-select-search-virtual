@@ -112,7 +112,7 @@ npm run build      # library → dist/mat-select-search-virtual
    - Name: `NPM_TOKEN`
    - Value: the token from step 1  
 3. Bump `version` in `projects/mat-select-search-virtual/package.json`  
-4. Commit & push, then create a **GitHub Release** (e.g. tag `v16.1.0`)  
+4. Commit & push, then create a **GitHub Release** (e.g. tag `v16.1.1`)  
 5. The [publish workflow](.github/workflows/publish.yml) builds and runs `npm publish` from `dist/`
 
 ### Manual

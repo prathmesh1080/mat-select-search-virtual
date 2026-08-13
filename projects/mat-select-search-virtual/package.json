@@ -1,6 +1,6 @@
 {
   "name": "mat-select-search-virtual",
-  "version": "16.1.0",
+  "version": "16.1.1",
   "description": "Angular Material select with built-in search, virtual scroll, and multi-select. Blends with your app's Material theme.",
   "license": "MIT",
   "author": "prathmesh1080",
