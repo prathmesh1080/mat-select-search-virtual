@@ -1,0 +1,61 @@
+# Publish mat-select-search-virtual to npm when a GitHub Release is created.
+# Setup:
+#   1. npmjs.com → Access Tokens → generate an Automation token
+#   2. GitHub repo → Settings → Secrets and variables → Actions
+#      → New repository secret: NPM_TOKEN = <token>
+#   3. Bump version in projects/mat-select-search-virtual/package.json (e.g. 16.0.0)
+#   4. Commit, push, then create a GitHub Release (tag e.g. v16.0.0)
+
+name: Publish npm package
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build library
+        run: npm run build
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-dist
+          path: dist/mat-select-search-virtual
+
+  publish-npm:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org/
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build library
+        run: npm run build
+
+      - name: Publish to npm
+        working-directory: dist/mat-select-search-virtual
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

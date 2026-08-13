@@ -1,6 +1,6 @@
 {
   "name": "mat-select-search-virtual",
-  "version": "0.1.0",
+  "version": "16.0.0",
   "description": "Angular Material select with built-in search, virtual scroll, and multi-select. Blends with your app's Material theme.",
   "license": "MIT",
   "author": "prathmesh1080",
@@ -16,7 +16,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/prathmesh1080/mat-select-search-virtual.git"
+    "url": "git+https://github.com/prathmesh1080/mat-select-search-virtual.git"
   },
   "bugs": {
     "url": "https://github.com/prathmesh1080/mat-select-search-virtual/issues"

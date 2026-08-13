@@ -12,13 +12,15 @@ Angular Material `mat-select` with built-in **search/filter**, **CDK virtual scr
 | Angular / Material / CDK | ^16.0.0 |
 | ngx-mat-select-search | ^7.0.2 (installed automatically) |
 
-Install a specific Angular major via npm dist-tag (once published):
+Install for Angular 16 (package major matches Angular major):
 
 ```bash
 npm i mat-select-search-virtual@16
 # or
 npm i mat-select-search-virtual   # latest
 ```
+
+> Note: npm does not allow a dist-tag named `16` (it looks like a SemVer range). This package uses version **16.x.x** for the Angular 16 line so `@16` works as a normal version range.
 
 ## Install
 
@@ -107,12 +109,25 @@ npm run build      # library → dist/mat-select-search-virtual
 
 ## Publish (maintainers)
 
+### GitHub Actions (recommended)
+
+1. Create an npm **Automation** token: https://www.npmjs.com/settings/~/tokens  
+2. In the GitHub repo: **Settings → Secrets and variables → Actions → New repository secret**
+   - Name: `NPM_TOKEN`
+   - Value: the token from step 1  
+3. Bump `version` in `projects/mat-select-search-virtual/package.json` (Angular 16 line uses `16.x.x`)  
+4. Commit & push, then create a **GitHub Release** (e.g. tag `v16.0.0`)  
+5. The [publish workflow](.github/workflows/publish.yml) builds and runs `npm publish` from `dist/`
+
+### Manual
+
 ```bash
 npm run build
 cd dist/mat-select-search-virtual
-npm publish --access public --tag 16
-# optionally also: npm dist-tag add mat-select-search-virtual@<version> latest
+npm publish --access public
 ```
+
+Angular 17+ lines can publish as `17.0.0`, `18.0.0`, etc. so consumers keep using `@17`, `@18`.
 
 ## License
 
