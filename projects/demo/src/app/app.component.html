@@ -1,0 +1,68 @@
+<main class="demo">
+  <header class="demo__header">
+    <h1>mat-select-search-virtual</h1>
+    <p>
+      Angular Material select with search, virtual scroll, and multi-select.
+      Appearance follows the host Material theme.
+    </p>
+  </header>
+
+  <form class="demo__grid" [formGroup]="form">
+    <section>
+      <h2>Single select</h2>
+      <mat-select-search-virtual
+        formControlName="branchId"
+        [items]="branches"
+        displayKey="name"
+        valueKey="id"
+        label="Branch"
+        placeholder="Select branch"
+      ></mat-select-search-virtual>
+      <pre>value: {{ form.value.branchId | json }}</pre>
+    </section>
+
+    <section>
+      <h2>Multi-select + Select All</h2>
+      <mat-select-search-virtual
+        formControlName="roles"
+        [items]="roles"
+        displayKey="name"
+        valueKey="id"
+        label="Roles"
+        [multiple]="true"
+        [allSelectedValue]="0"
+        allSelectedLabel="All roles"
+      ></mat-select-search-virtual>
+      <pre>value: {{ form.value.roles | json }}</pre>
+    </section>
+
+    <section>
+      <h2>Virtual scroll (10,000 items)</h2>
+      <mat-select-search-virtual
+        formControlName="largeItemId"
+        [items]="largeList"
+        displayKey="name"
+        valueKey="id"
+        label="Large list"
+        searchPlaceholder="Filter items..."
+      ></mat-select-search-virtual>
+      <pre>value: {{ form.value.largeItemId | json }}</pre>
+    </section>
+
+    <section>
+      <h2>Loading state</h2>
+      <button type="button" class="demo__btn" (click)="simulateLoading()">
+        Load options
+      </button>
+      <mat-select-search-virtual
+        formControlName="loadingId"
+        [items]="loadingItems"
+        [loading]="loading"
+        displayKey="name"
+        valueKey="id"
+        label="Async options"
+      ></mat-select-search-virtual>
+      <pre>value: {{ form.value.loadingId | json }}</pre>
+    </section>
+  </form>
+</main>

@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  width: 100%;
+  outline: none;
+}
+
+.mssv-field {
+  width: 100%;
+}
+
+.mssv-search-option {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--mat-select-panel-background-color, #fff);
+}
+
+.mssv-search-option--hide-search {
+  ::ng-deep {
+    .mat-select-search-inner .mat-select-search-input,
+    .mat-select-search-clear,
+    .mat-select-search-spinner {
+      display: none !important;
+    }
+  }
+}
+
+.mssv-shadow-option {
+  display: none !important;
+}
+
+.mssv-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: rgba(0, 0, 0, 0.54);
+  font-size: 14px;
+}
+
+.mssv-viewport {
+  width: 100%;
+
+  .mat-mdc-option {
+    box-sizing: border-box;
+  }
+}

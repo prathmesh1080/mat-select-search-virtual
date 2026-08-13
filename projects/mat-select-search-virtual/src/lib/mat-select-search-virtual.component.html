@@ -1,0 +1,93 @@
+<mat-form-field class="mssv-field" appearance="outline">
+  <mat-label *ngIf="label">{{ label }}</mat-label>
+
+  <mat-select
+    [formControl]="selectCtrl"
+    [placeholder]="placeholder"
+    [required]="showRequired"
+    [multiple]="multiple"
+    [errorStateMatcher]="errorStateMatcher"
+    disableOptionCentering
+    panelClass="mssv-panel"
+    (openedChange)="onOpenedChange($event)"
+  >
+    <mat-select-trigger>{{ selectedLabel }}</mat-select-trigger>
+
+    <mat-option
+      *ngIf="showSearch || multiple"
+      class="mssv-search-option"
+      [class.mssv-search-option--hide-search]="!showSearch"
+    >
+      <ngx-mat-select-search
+        [formControl]="searchCtrl"
+        [placeholderLabel]="searchPlaceholder"
+        [noEntriesFoundLabel]="loading ? '' : 'No records found'"
+        [searching]="loading"
+        [preventHomeEndKeyPropagation]="true"
+        [disableInitialFocus]="!showSearch"
+        [showToggleAllCheckbox]="multiple"
+        [toggleAllCheckboxChecked]="toggleAllChecked"
+        [toggleAllCheckboxIndeterminate]="toggleAllIndeterminate"
+        toggleAllCheckboxTooltipMessage="Select all"
+        (toggleAll)="onToggleAll($event)"
+      ></ngx-mat-select-search>
+    </mat-option>
+
+    <div class="mssv-state" *ngIf="loading">
+      <mat-spinner diameter="20"></mat-spinner>
+      <span>Loading...</span>
+    </div>
+
+    <div
+      class="mssv-state"
+      *ngIf="!loading && (items?.length ?? 0) === 0"
+    >
+      No records available
+    </div>
+
+    <cdk-virtual-scroll-viewport
+      *ngIf="!loading && (items?.length ?? 0) > 0"
+      class="mssv-viewport"
+      [itemSize]="itemSize"
+      [minBufferPx]="itemSize * 6"
+      [maxBufferPx]="itemSize * 12"
+      [style.height.px]="viewportHeight"
+    >
+      <mat-option
+        *cdkVirtualFor="let item of filteredItems$ | async; trackBy: trackByValue"
+        [value]="valueOf(item)"
+        [style.height.px]="itemSize"
+      >
+        {{ displayOf(item) }}
+      </mat-option>
+    </cdk-virtual-scroll-viewport>
+
+    <ng-container *ngIf="multiple; else singleShadow">
+      <mat-option
+        *ngFor="let sel of selectedItems; trackBy: trackByValue"
+        class="mssv-shadow-option"
+        [value]="valueOf(sel)"
+      >
+        {{ displayOf(sel) }}
+      </mat-option>
+    </ng-container>
+    <ng-template #singleShadow>
+      <mat-option
+        *ngIf="selectedItem as sel"
+        class="mssv-shadow-option"
+        [value]="valueOf(sel)"
+      >
+        {{ displayOf(sel) }}
+      </mat-option>
+    </ng-template>
+  </mat-select>
+
+  <mat-error *ngIf="activeControl?.hasError('required')">
+    This field is required
+  </mat-error>
+  <mat-error
+    *ngIf="activeControl && activeControl.invalid && !activeControl.hasError('required')"
+  >
+    Invalid value
+  </mat-error>
+</mat-form-field>
