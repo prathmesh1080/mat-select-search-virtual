@@ -17,6 +17,7 @@ import {
   Self,
   SimpleChanges,
   ViewChild,
+  ViewEncapsulation,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
@@ -76,8 +77,13 @@ class OuterControlErrorStateMatcher implements ErrorStateMatcher {
   standalone: true,
   templateUrl: './mat-select-search-virtual.component.html',
   styleUrls: ['./mat-select-search-virtual.component.scss'],
+  // Overlay panel lives outside the host; None so `.mssv-panel` styles apply.
+  encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[attr.tabindex]': 'disabled ? null : -1' },
+  host: {
+    class: 'mat-select-search-virtual',
+    '[attr.tabindex]': 'disabled ? null : -1',
+  },
   imports: [
     CommonModule,
     FormsModule,
@@ -401,7 +407,15 @@ export class MatSelectSearchVirtualComponent<T = any, V = any>
 
   get viewportHeight(): number {
     const count = this.filteredItems$.value.length;
-    return Math.min(count * this.itemSize, this.maxPanelHeight);
+    // Reserve space for the sticky search / select-all row so the panel
+    // does not grow past maxPanelHeight and spawn a second scrollbar.
+    const headerOffset =
+      this.showSearch || this.multiple ? this.itemSize : 0;
+    const maxViewport = Math.max(
+      this.itemSize,
+      this.maxPanelHeight - headerOffset,
+    );
+    return Math.min(count * this.itemSize, maxViewport);
   }
 
   get toggleAllChecked(): boolean {

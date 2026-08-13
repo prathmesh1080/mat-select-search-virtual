@@ -9,18 +9,18 @@ Angular Material `mat-select` with built-in **search/filter**, **CDK virtual scr
 
 | Package | Version |
 |---------|---------|
-| Angular / Material / CDK | ^16 \|\| ^17 \|\| ^18 \|\| ^19 \|\| ^20 \|\| ^21 |
-| ngx-mat-select-search | ^8.0.6 (installed automatically) |
+| Angular / Material / CDK | ^16 \|\| ^17 \|\| ^18 \|\| ^19 |
+| ngx-mat-select-search | ^7.0.10 (installed automatically) |
 
 ```bash
 npm i mat-select-search-virtual
 ```
 
-One package line supports Angular **16 through 21**. Match your app's Angular / Material major; no separate install per Angular version.
+One package line supports Angular **16 through 19**. (Angular 20–21 need `ngx-mat-select-search@8+`, which requires an Angular 17+ host — planned for a later release.)
 
 ## Install
 
-Your app should already have Angular 16–21 + matching Angular Material. Then:
+Your app should already have Angular 16–19 + matching Angular Material. Then:
 
 ```bash
 npm i mat-select-search-virtual
@@ -30,8 +30,8 @@ No `--force` or `--legacy-peer-deps` required. `ngx-mat-select-search` is pulled
 
 Peer dependencies (provided by your app):
 
-- `@angular/animations`, `@angular/common`, `@angular/core`, `@angular/forms` ^16–^21
-- `@angular/cdk`, `@angular/material` ^16–^21
+- `@angular/animations`, `@angular/common`, `@angular/core`, `@angular/forms` ^16–^19
+- `@angular/cdk`, `@angular/material` ^16–^19
 - `rxjs` ^7
 
 Ensure Angular Material theming is set up in your app (prebuilt theme or custom theme). This library does **not** ship a theme.
@@ -122,8 +122,6 @@ npm run build
 cd dist/mat-select-search-virtual
 npm publish --access public
 ```
-
-When a new Angular major is verified, widen the peer ranges and publish a patch/minor (e.g. `16.2.0`).
 
 ## License
 
