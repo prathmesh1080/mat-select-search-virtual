@@ -7,31 +7,33 @@ Angular Material `mat-select` with built-in **search/filter**, **CDK virtual scr
 
 ## Compatibility
 
-| Package | Version |
-|---------|---------|
-| Angular / Material / CDK | ^16 \|\| ^17 \|\| ^18 \|\| ^19 |
-| ngx-mat-select-search | ^7.0.10 (installed automatically) |
+| Package line | Angular / Material / CDK | Install |
+|--------------|--------------------------|---------|
+| **16.2.x** (latest) | ^17 \|\| ^18 \|\| ^19 \|\| ^20 \|\| ^21 | `npm i mat-select-search-virtual` |
+| **16.1.x** | ^16 \|\| ^17 \|\| ^18 \|\| ^19 | `npm i mat-select-search-virtual@16.1.1` |
 
-```bash
-npm i mat-select-search-virtual
-```
-
-One package line supports Angular **16 through 19**. (Angular 20–21 need `ngx-mat-select-search@8+`, which requires an Angular 17+ host — planned for a later release.)
+`16.2.x` pulls in `ngx-mat-select-search@8` (requires Angular 17+). Angular **16** apps should stay on `16.1.1`.
 
 ## Install
 
-Your app should already have Angular 16–19 + matching Angular Material. Then:
+### Angular 17–21
 
 ```bash
 npm i mat-select-search-virtual
 ```
 
-No `--force` or `--legacy-peer-deps` required. `ngx-mat-select-search` is pulled in as a dependency of this package.
+### Angular 16
+
+```bash
+npm i mat-select-search-virtual@16.1.1
+```
+
+No `--force` or `--legacy-peer-deps` required when using the matching line above.
 
 Peer dependencies (provided by your app):
 
-- `@angular/animations`, `@angular/common`, `@angular/core`, `@angular/forms` ^16–^19
-- `@angular/cdk`, `@angular/material` ^16–^19
+- `@angular/animations`, `@angular/common`, `@angular/core`, `@angular/forms` (see table)
+- `@angular/cdk`, `@angular/material` (same major as Angular)
 - `rxjs` ^7
 
 Ensure Angular Material theming is set up in your app (prebuilt theme or custom theme). This library does **not** ship a theme.
@@ -103,6 +105,8 @@ npm start          # demo app
 npm run build      # library → dist/mat-select-search-virtual
 ```
 
+This workspace stays on Angular 16 + `ngx-mat-select-search@7` for the demo. The **published** `16.2.x` package.json peers/deps target Angular 17–21.
+
 ## Publish (maintainers)
 
 ### GitHub Actions (recommended)
@@ -112,7 +116,7 @@ npm run build      # library → dist/mat-select-search-virtual
    - Name: `NPM_TOKEN`
    - Value: the token from step 1  
 3. Bump `version` in `projects/mat-select-search-virtual/package.json`  
-4. Commit & push, then create a **GitHub Release** (e.g. tag `v16.1.1`)  
+4. Commit & push, then create a **GitHub Release** (e.g. tag `v16.2.0`)  
 5. The [publish workflow](.github/workflows/publish.yml) builds and runs `npm publish` from `dist/`
 
 ### Manual
