@@ -9,6 +9,8 @@
 name: Publish npm package
 
 on:
+  push:
+    branches: [main]
   release:
     types: [created]
 
